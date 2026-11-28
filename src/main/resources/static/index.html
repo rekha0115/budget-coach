@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Budget Coach</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Budget Coach</h1>
+    <div id="userbar" hidden><span id="who"></span> <button id="logout" class="secondary">Log out</button></div>
+  </header>
+
+  <main>
+    <p id="message" role="status"></p>
+
+    <section id="auth">
+      <h2>Log in or register</h2>
+      <input id="name" placeholder="Name (for register)">
+      <input id="email" type="email" placeholder="Email">
+      <input id="password" type="password" placeholder="Password (min 6 characters)">
+      <div class="row">
+        <button id="login">Log in</button>
+        <button id="register" class="secondary">Register</button>
+      </div>
+    </section>
+
+    <div id="app" hidden>
+      <section>
+        <h2>Monthly income</h2>
+        <div class="row">
+          <input id="income" type="number" min="0" placeholder="e.g. 15000">
+          <button id="saveIncome">Save</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Goals</h2>
+        <ul id="goalList"></ul>
+        <div class="row">
+          <input id="goalTitle" placeholder="Goal name">
+          <input id="goalMonthly" type="number" min="1" placeholder="Per month">
+          <input id="goalTarget" type="number" min="1" placeholder="Target (optional)">
+          <button id="addGoal">Add goal</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Upload statement</h2>
+        <p class="muted">CSV with the header: date,description,amount</p>
+        <div class="row">
+          <input id="file" type="file" accept=".csv">
+          <button id="upload">Upload</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Categorize <span id="left" class="muted"></span></h2>
+        <div id="card"></div>
+      </section>
+
+      <section>
+        <h2>Monthly summary</h2>
+        <div class="row">
+          <input id="month" type="month">
+          <button id="refresh" class="secondary">Refresh</button>
+        </div>
+        <div id="summary"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
